@@ -151,6 +151,52 @@ ul.task-list li input[type="checkbox"] {
 <p>Wissenschaft und Forschung sollten nicht nur innerhalb der akademischen Gemeinschaft diskutiert werden, sondern auch für die Gesellschaft verständlich, transparent und zugänglich sein.</p>
 <p>Besonders beim Thema <strong>Forschung mit Tieren</strong> ist ein offener und faktenbasierter Dialog wichtig. Mit dieser Videoserie möchten wir zentrale Fragen aus der Bevölkerung aufgreifen und Forschenden eine Plattform bieten, ihre Arbeit verständlich zu erklären.</p>
 </section>
+<section id="projektüberblick-coc-network-präsentation" class="level2">
+<h2 class="anchored" data-anchor-id="projektüberblick-coc-network-präsentation">Projektüberblick: CoC Network Präsentation</h2>
+<div id="coc-presentation" class="presentation-viewer">
+<div class="presentation-stage">
+<p><img id="coc-presentation-slide" src="images/coc-network/slide-01.png" alt="Folie 1 von 14"> <button class="presentation-control presentation-previous" type="button" aria-label="Vorherige Folie"> <span aria-hidden="true">←</span> </button> <button class="presentation-control presentation-next" type="button" aria-label="Nächste Folie"> <span aria-hidden="true">→</span> </button></p>
+</div>
+<div class="presentation-meta">
+<p id="coc-presentation-count" aria-live="polite">
+Folie 1 von 14
+</p>
+<p><a href="CoC_network_presentation_SDO.pdf">Präsentation als PDF öffnen</a></p>
+</div>
+</div>
+<script>
+(() => {
+    const stage = document.querySelector(".presentation-stage");
+    const slide = document.querySelector("#coc-presentation-slide");
+    const previousButton = document.querySelector(".presentation-previous");
+    const nextButton = document.querySelector(".presentation-next");
+    const counter = document.querySelector("#coc-presentation-count");
+    const slideCount = 14;
+    let currentSlide = 1;
+
+    stage.addEventListener("click", (event) => {
+        const clickedControl = event.target.closest(".presentation-control");
+        const stageBounds = stage.getBoundingClientRect();
+        const clickedLeftSide = event.clientX < stageBounds.left + stageBounds.width / 2;
+        const direction = clickedControl
+            ? clickedControl.classList.contains("presentation-previous") ? -1 : 1
+            : clickedLeftSide ? -1 : 1;
+        const nextSlide = Math.min(slideCount, Math.max(1, currentSlide + direction));
+
+        if (nextSlide === currentSlide) return;
+
+        currentSlide = nextSlide;
+        const slideNumber = String(currentSlide).padStart(2, "0");
+        slide.src = `images/coc-network/slide-${slideNumber}.png`;
+        slide.alt = `Folie ${currentSlide} von ${slideCount}`;
+        counter.textContent = `Folie ${currentSlide} von ${slideCount}`;
+        previousButton.disabled = currentSlide === 1;
+        nextButton.disabled = currentSlide === slideCount;
+    });
+    previousButton.disabled = true;
+})();
+</script>
+</section>
 <section id="die-idee" class="level2">
 <h2 class="anchored" data-anchor-id="die-idee">Die Idee</h2>
 <p>Die Videoserie entstand aus unserem Interesse an Wissenschaftskommunikation und dem Wunsch, den Austausch zwischen Forschung und Gesellschaft zu fördern.</p>

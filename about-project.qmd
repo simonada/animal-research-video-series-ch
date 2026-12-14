@@ -8,6 +8,57 @@ Wissenschaft und Forschung sollten nicht nur innerhalb der akademischen Gemeinsc
 
 Besonders beim Thema **Forschung mit Tieren** ist ein offener und faktenbasierter Dialog wichtig. Mit dieser Videoserie möchten wir zentrale Fragen aus der Bevölkerung aufgreifen und Forschenden eine Plattform bieten, ihre Arbeit verständlich zu erklären.
 
+## Projektüberblick: CoC Network Präsentation
+
+<div class="presentation-viewer" id="coc-presentation">
+<div class="presentation-stage">
+<img id="coc-presentation-slide" src="images/coc-network/slide-01.png" alt="Folie 1 von 14">
+<button class="presentation-control presentation-previous" type="button" aria-label="Vorherige Folie">
+<span aria-hidden="true">&larr;</span>
+</button>
+<button class="presentation-control presentation-next" type="button" aria-label="Nächste Folie">
+<span aria-hidden="true">&rarr;</span>
+</button>
+</div>
+<div class="presentation-meta">
+<p id="coc-presentation-count" aria-live="polite">Folie 1 von 14</p>
+<a href="CoC_network_presentation_SDO.pdf">Präsentation als PDF öffnen</a>
+</div>
+</div>
+
+<script>
+(() => {
+	const stage = document.querySelector(".presentation-stage");
+	const slide = document.querySelector("#coc-presentation-slide");
+	const previousButton = document.querySelector(".presentation-previous");
+	const nextButton = document.querySelector(".presentation-next");
+	const counter = document.querySelector("#coc-presentation-count");
+	const slideCount = 14;
+	let currentSlide = 1;
+
+	stage.addEventListener("click", (event) => {
+		const clickedControl = event.target.closest(".presentation-control");
+		const stageBounds = stage.getBoundingClientRect();
+		const clickedLeftSide = event.clientX < stageBounds.left + stageBounds.width / 2;
+		const direction = clickedControl
+			? clickedControl.classList.contains("presentation-previous") ? -1 : 1
+			: clickedLeftSide ? -1 : 1;
+		const nextSlide = Math.min(slideCount, Math.max(1, currentSlide + direction));
+
+		if (nextSlide === currentSlide) return;
+
+		currentSlide = nextSlide;
+		const slideNumber = String(currentSlide).padStart(2, "0");
+		slide.src = `images/coc-network/slide-${slideNumber}.png`;
+		slide.alt = `Folie ${currentSlide} von ${slideCount}`;
+		counter.textContent = `Folie ${currentSlide} von ${slideCount}`;
+		previousButton.disabled = currentSlide === 1;
+		nextButton.disabled = currentSlide === slideCount;
+	});
+	previousButton.disabled = true;
+})();
+</script>
+
 ## Die Idee
 
 Die Videoserie entstand aus unserem Interesse an Wissenschaftskommunikation und dem Wunsch, den Austausch zwischen Forschung und Gesellschaft zu fördern.
@@ -59,3 +110,5 @@ Für die Videoserie wurden Forschende und Fachpersonen aus verschiedenen Diszipl
 - Tosca Dalessi — Department of Molecular Life Sciences, Universität Zürich
 
 Wir danken allen Beteiligten herzlich für ihre Zeit, ihre Offenheit und ihren Beitrag zu einem transparenten Dialog über Forschung mit Tieren in der Schweiz.
+
+
