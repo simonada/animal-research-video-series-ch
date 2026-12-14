@@ -447,13 +447,13 @@ nav.navbar::before{
 }
 
 .presentation-viewer {
-  width: min(100%, 960px, max(280px, calc((100vh - 160px) * 16 / 9)));
+  width: min(100%, 720px, max(280px, calc((100vh - 160px) * 16 / 9)));
   margin: 1.5rem auto;
 }
 
 @supports (height: 100dvh) {
   .presentation-viewer {
-    width: min(100%, 960px, max(280px, calc((100dvh - 160px) * 16 / 9)));
+    width: min(100%, 720px, max(280px, calc((100dvh - 160px) * 16 / 9)));
   }
 }
 
